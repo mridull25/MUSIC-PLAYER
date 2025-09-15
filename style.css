@@ -1,0 +1,177 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #1c1c1c, #111);
+  color: #fefefe;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s ease;
+  position: relative; /* needed for body::before */
+  overflow: hidden;
+}
+
+body.light-theme {
+  background: linear-gradient(145deg, #f8f8f8, #e0e0e0);
+  color: #111;
+}
+
+/* Vinyl Glow Behind Everything */
+body::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, #6a0dad 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: -1; /* push behind player */
+  opacity: 0.8;
+}
+
+/* Player Box */
+.player {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 16px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 1; /* keeps it above glow */
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between; /* evenly spread out */
+  gap: 12px; /* space between buttons */
+  margin: 20px 0;
+  flex-wrap: wrap; /* prevent clustering if window is small */
+}
+
+.controls button {
+  flex: 1; /* equal size buttons */
+  background: #292929;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  padding: 14px 0; /* balanced vertical padding */
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 70px; /* prevent tiny buttons */
+}
+
+.controls button:hover,
+.controls button:focus {
+  background: #6a0dad;
+  box-shadow: 0 0 10px #6a0dad;
+  outline: none;
+}
+
+/* Volume */
+#volume {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Playlist */
+.playlist {
+  margin-top: 15px;
+  text-align: left;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.playlist-item {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  background: #222;
+  transition: 0.3s;
+}
+
+.playlist-item:hover {
+  background: #6a0dad;
+}
+
+.playlist-item.active {
+  background: #6a0dad;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  margin-top: 15px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #292929;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+  background: #6a0dad;
+  box-shadow: 0 0 10px #6a0dad;
+  outline: none;
+}
+/* Extra Controls */
+.extra-controls {
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Download Button */
+.download-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #6a0dad, #8a2be2);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.4);
+}
+
+.download-btn:hover,
+.download-btn:focus {
+  background: linear-gradient(135deg, #8a2be2, #6a0dad);
+  box-shadow: 0 0 15px #6a0dad, 0 0 25px rgba(138, 43, 226, 0.7);
+  transform: translateY(-2px);
+  outline: none;
+}
+.download-yt {
+  display: inline-block;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #6a0dad, #8a2be2);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.4);
+}
+
+.download-yt:hover,
+.download-yt:focus {
+  background: linear-gradient(135deg, #8a2be2, #6a0dad);
+  box-shadow: 0 0 15px #6a0dad, 0 0 25px rgba(138, 43, 226, 0.7);
+  transform: translateY(-2px);
+  outline: none;
+}

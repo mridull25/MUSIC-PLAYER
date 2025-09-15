@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="player">
+    <h2>🎵 Music Player</h2>
+    <audio id="audio" controls hidden></audio>
+
+    <div class="controls">
+      <button id="play">▶ Play</button>
+      <button id="pause">⏸ Pause</button>
+      <button id="prev">⏮ Prev</button>
+      <button id="next">⏭ Next</button>
+      <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+    </div>
+
+    <!-- Playlist -->
+    <ul class="playlist" id="playlist"></ul>
+
+    <!-- Upload Files -->
+    <input type="file" id="fileUpload" accept="audio/*" multiple>
+
+    <!-- Theme Toggle -->
+    <div>
+      <button id="toggleTheme" class="theme-toggle">🌙 Toggle Theme</button>
+    </div>
+
+    <!-- Download Button (styled properly) -->
+    <div class="extra-controls">
+      <a href="https://soundcloud.com/soundhelix"
+         download
+         class="download-btn">
+         ⬇ Download
+      </a>
+      <a href="https://youtube.in"
+         download
+         class="download-yt">
+          Youtube
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
